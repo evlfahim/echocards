@@ -10,6 +10,7 @@ export function scoreRound(round: Round, chosenOptionId: string, now: number = D
   return {
     roundId: round.id,
     decisionId: round.decision.id,
+    packId: round.packId,
     difficulty: round.difficulty,
     chosenOptionId,
     correct,

@@ -10,13 +10,14 @@ import {
 
 interface ScoreboardProps {
   storage: StorageLike
-  pack: RoundPack
+  /** All known packs, used to resolve decision titles in the replay log. */
+  packs: RoundPack[]
   /** Increment to force a reload (e.g. moves count). */
   refreshKey: number
   maxLogEntries?: number
 }
 
-export default function Scoreboard({ storage, pack, refreshKey, maxLogEntries = 8 }: ScoreboardProps) {
+export default function Scoreboard({ storage, packs, refreshKey, maxLogEntries = 8 }: ScoreboardProps) {
   // refreshKey forces re-read from storage when a round completes.
   void refreshKey
   const state = loadState(storage)
@@ -25,9 +26,10 @@ export default function Scoreboard({ storage, pack, refreshKey, maxLogEntries = 
   const bestScores = state.bestScores
 
   const decisionTitle = useMemo(() => {
-    const map = new Map(pack.decisions.map((d) => [d.id, d.title]))
+    const map = new Map<string, string>()
+    for (const p of packs) for (const d of p.decisions) map.set(d.id, d.title)
     return (id: string) => map.get(id) ?? id
-  }, [pack])
+  }, [packs])
 
   const log = [...results].sort((a, b) => b.completedAt - a.completedAt).slice(0, maxLogEntries)
 

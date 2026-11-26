@@ -15,7 +15,12 @@ export interface Archive {
 
 export interface PersistedState {
   results: RoundResult[]
-  bestScores: Record<string, number> // key: `${difficulty}` or `${packId}:${difficulty}` -> best score
+  /** Key: `${packId}:${difficulty}` (legacy entries may be bare `${difficulty}`). */
+  bestScores: Record<string, number>
+}
+
+export function bestScoreKey(result: Pick<RoundResult, 'packId' | 'difficulty'>): string {
+  return result.packId ? `${result.packId}:${result.difficulty}` : result.difficulty
 }
 
 export const STORAGE_KEY = 'echocards.state.v1'
@@ -63,7 +68,7 @@ export function addResult(storage: StorageLike, result: RoundResult): PersistedS
   const state = loadState(storage)
   if (state.results.some((r) => r.roundId === result.roundId)) return state
   const results = [...state.results, result]
-  const key = `${result.difficulty}`
+  const key = bestScoreKey(result)
   const best = Math.max(state.bestScores[key] ?? 0, result.score)
   const bestScores = { ...state.bestScores, [key]: Math.round(best * 1000) / 1000 }
   const next = { results, bestScores }
@@ -101,7 +106,7 @@ export function importArchive(storage: StorageLike, archive: unknown): { added: 
   const results = [...state.results, ...added].sort((x, y) => x.completedAt - y.completedAt)
   const bestScores = { ...state.bestScores }
   for (const r of added) {
-    const key = r.difficulty
+    const key = bestScoreKey(r)
     bestScores[key] = Math.max(bestScores[key] ?? 0, r.score)
   }
   saveState(storage, { results, bestScores })

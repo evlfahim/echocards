@@ -85,7 +85,7 @@ export default function App() {
       </section>
 
       <RoundFlow key={`${difficulty}-${pack.id}`} pack={pack} difficulty={difficulty} storage={storage} onResult={handleResult} />
-      <Scoreboard storage={storage} pack={pack} refreshKey={moves} />
+      <Scoreboard storage={storage} packs={BUILT_IN_PACKS} refreshKey={moves} />
       <ArchivePanel storage={storage} onImported={() => setMoves((m) => m + 1)} />
     </main>
     </>

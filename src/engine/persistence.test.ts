@@ -61,6 +61,16 @@ describe('persistence', () => {
     expect(state.bestScores.hard).toBeCloseTo(0.6)
   })
 
+  it('keys best scores by packId:difficulty', () => {
+    const s = memStorage()
+    addResult(s, result({ roundId: 'r1', packId: 'career-decisions', difficulty: 'easy', score: 0.8 }))
+    addResult(s, result({ roundId: 'r2', packId: 'career-decisions', difficulty: 'easy', score: 0.9 }))
+    addResult(s, result({ roundId: 'r3', packId: 'other-pack', difficulty: 'easy', score: 0.7 }))
+    const state = loadState(s)
+    expect(state.bestScores['career-decisions:easy']).toBeCloseTo(0.9)
+    expect(state.bestScores['other-pack:easy']).toBeCloseTo(0.7)
+  })
+
   it('addResult ignores duplicate roundIds', () => {
     const s = memStorage()
     addResult(s, result({ roundId: 'r1' }))

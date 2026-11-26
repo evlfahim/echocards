@@ -43,6 +43,8 @@ export interface Round {
 export interface RoundResult {
   roundId: string
   decisionId: string
+  /** Pack the round came from (absent in legacy stored results). */
+  packId?: string
   difficulty: Difficulty
   chosenOptionId: string
   correct: boolean
