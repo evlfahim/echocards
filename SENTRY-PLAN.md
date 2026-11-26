@@ -27,7 +27,7 @@ TypeScript + Vite + React (plain web, runs locally, no paid services); core game
 Keep the engine (round generation, scoring, persistence) in a standalone TypeScript package (e.g., src/engine/) with no React imports; expose it via a plugin manifest (name, version, hooks: onRoundStart, onDecision, onRoundEnd) so it can be wrapped as a browser extension, VS Code extension, or game-jam plugin without touching the UI
 
 ## Steps
-- [ ] 1. Scaffold Vite + React + TypeScript project with npm and add Vitest for tests
+- [x] 1. Scaffold Vite + React + TypeScript project with npm and add Vitest for tests
 - [ ] 2. Write engine module: round generation, decision model, scoring (recall accuracy, streaks), and unit tests
 - [ ] 3. Implement localStorage persistence layer (history, best scores, archive) with tests
 - [ ] 4. Build card-flip UI with 3D animations and dark mode toggle
