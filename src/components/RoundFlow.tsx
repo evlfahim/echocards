@@ -11,6 +11,7 @@ import {
   type StorageLike,
 } from '../engine'
 import { useElapsedTimer } from '../hooks/useElapsedTimer'
+import Card from './Card'
 
 interface RoundFlowProps {
   pack: RoundPack
@@ -55,23 +56,25 @@ export default function RoundFlow({ pack, difficulty, storage, onResult }: Round
         {options.map((opt) => {
           const isChosen = result?.chosenOptionId === opt.id
           const isCorrect = opt.id === round.decision.correctOptionId
-          const cls = ['round-option']
+          const flipped = !!result && (isCorrect || isChosen)
+          const back = isCorrect ? '✓ Keep this' : isChosen ? '✗ Kept this' : 'Keep this?'
+          const cls = ['round-option-card']
           if (result) {
             if (isCorrect) cls.push('is-correct')
             else if (isChosen) cls.push('is-wrong')
             else cls.push('is-dim')
           }
           return (
-            <button
-              key={opt.id}
-              type="button"
-              className={cls.join(' ')}
-              disabled={!!result}
-              onClick={() => choose(opt.id)}
-              aria-pressed={isChosen}
-            >
-              {opt.label}
-            </button>
+            <div key={opt.id} className={cls.join(' ')}>
+              <Card
+                front={<span className="card3d-label">{opt.label}</span>}
+                back={<span className="card3d-label">{back}</span>}
+                flipped={flipped}
+                disabled={!!result}
+                onFlip={() => choose(opt.id)}
+                label={`Option: ${opt.label}`}
+              />
+            </div>
           )
         })}
       </div>

@@ -39,7 +39,7 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 - [x] 10. Polish UI: glassmorphism, responsive layout, accessibility (keyboard flip, aria labels)
 - [x] 11. Run full test suite and production build; fix any failures
 - [x] 12. Write README: how to run locally, how to add round packs, and how to wrap the engine as a plugin
-- [ ] 13. Wire the 3D flip Card component into RoundFlow (or remove it) so the advertised card-flip UI is actually rendered
+- [x] 13. Wire the 3D flip Card component into RoundFlow (or remove it) so the advertised card-flip UI is actually rendered
 - [ ] 14. Connect createPluginRunner/hooks into the app's round flow so plugins fire onRoundStart/onDecision/onRoundEnd
 - [ ] 15. Key best scores by packId:difficulty and resolve replay-log titles against all packs, not just the active one
 - [ ] 16. Use result.timeToRecallMs for the displayed elapsed time and add the favicon link to index.html
