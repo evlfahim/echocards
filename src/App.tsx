@@ -4,18 +4,20 @@ import { useElapsedTimer } from './hooks/useElapsedTimer'
 import RoundFlow from './components/RoundFlow'
 import Scoreboard from './components/Scoreboard'
 import ArchivePanel from './components/ArchivePanel'
-import { SAMPLE_PACK } from './data/samplePack'
+import { BUILT_IN_PACKS } from './data/packs'
 import { DIFFICULTIES, formatElapsed, isDifficulty, type Difficulty, type RoundResult } from './engine'
 
 export default function App() {
   const [theme, toggleTheme] = useTheme()
   const [difficulty, setDifficulty] = useState<Difficulty>('medium')
+  const [packId, setPackId] = useState<string>(BUILT_IN_PACKS[0].id)
   const [sessionStart, setSessionStart] = useState<number>(() => Date.now())
   const [moves, setMoves] = useState(0)
   const elapsed = useElapsedTimer(sessionStart, true)
   const storage = useMemo(() => window.localStorage, [])
 
   const difficultyLabel = useMemo(() => difficulty, [difficulty])
+  const pack = useMemo(() => BUILT_IN_PACKS.find((p) => p.id === packId) ?? BUILT_IN_PACKS[0], [packId])
 
   const startNewSession = () => {
     setSessionStart(Date.now())
@@ -59,6 +61,18 @@ export default function App() {
               ))}
             </select>
           </label>
+          <label className="difficulty-label">
+            Pack
+            <select
+              value={packId}
+              onChange={(e) => setPackId(e.target.value)}
+              aria-label="Round pack"
+            >
+              {BUILT_IN_PACKS.map((p) => (
+                <option key={p.id} value={p.id}>{p.name}</option>
+              ))}
+            </select>
+          </label>
           <div className="session-stats" role="status" aria-live="polite">
             <span className="stat"><strong>{formatElapsed(elapsed)}</strong><small>elapsed</small></span>
             <span className="stat"><strong>{moves}</strong><small>moves</small></span>
@@ -68,8 +82,8 @@ export default function App() {
         </div>
       </section>
 
-      <RoundFlow key={`${difficulty}-${SAMPLE_PACK.id}`} pack={SAMPLE_PACK} difficulty={difficulty} storage={storage} onResult={handleResult} />
-      <Scoreboard storage={storage} pack={SAMPLE_PACK} refreshKey={moves} />
+      <RoundFlow key={`${difficulty}-${pack.id}`} pack={pack} difficulty={difficulty} storage={storage} onResult={handleResult} />
+      <Scoreboard storage={storage} pack={pack} refreshKey={moves} />
       <ArchivePanel storage={storage} onImported={() => setMoves((m) => m + 1)} />
     </main>
   )
