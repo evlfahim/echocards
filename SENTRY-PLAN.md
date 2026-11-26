@@ -36,6 +36,6 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 - [x] 7. Add scoreboard, streaks, and per-round replay log view
 - [x] 8. Add JSON export/import of the decision archive
 - [x] 9. Add pluggable round-pack system (data-driven themes) with a sample pack
-- [ ] 10. Polish UI: glassmorphism, responsive layout, accessibility (keyboard flip, aria labels)
+- [x] 10. Polish UI: glassmorphism, responsive layout, accessibility (keyboard flip, aria labels)
 - [ ] 11. Run full test suite and production build; fix any failures
 - [ ] 12. Write README: how to run locally, how to add round packs, and how to wrap the engine as a plugin

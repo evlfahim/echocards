@@ -27,7 +27,9 @@ export default function App() {
   const handleResult = (_r: RoundResult) => setMoves((m) => m + 1)
 
   return (
-    <main className="app">
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <main className="app" id="main-content">
       <header className="app-header">
         <div>
           <h1 className="app-title">EchoCards</h1>
@@ -86,5 +88,6 @@ export default function App() {
       <Scoreboard storage={storage} pack={pack} refreshKey={moves} />
       <ArchivePanel storage={storage} onImported={() => setMoves((m) => m + 1)} />
     </main>
+    </>
   )
 }
