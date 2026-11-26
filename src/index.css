@@ -210,3 +210,16 @@ body {
 .replay-log-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
 .replay-log-decision { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .replay-log-meta { color: var(--muted); font-size: 0.75rem; }
+
+.archive-panel { padding: 1.25rem 1.5rem; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.archive-title { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
+.archive-count { color: var(--muted); font-size: 0.8rem; }
+.archive-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.archive-btn { padding: 0.55rem 1.1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-strong); color: inherit; font: inherit; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+.archive-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent, #7c6cff); }
+.archive-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.archive-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.archive-status { margin: 0; font-size: 0.85rem; }
+.archive-status.is-ok { color: #4ade80; }
+.archive-status.is-error { color: #f87171; }
