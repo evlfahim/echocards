@@ -29,7 +29,7 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 ## Steps
 - [x] 1. Scaffold Vite + React + TypeScript project with npm and add Vitest for tests
 - [x] 2. Write engine module: round generation, decision model, scoring (recall accuracy, streaks), and unit tests
-- [ ] 3. Implement localStorage persistence layer (history, best scores, archive) with tests
+- [x] 3. Implement localStorage persistence layer (history, best scores, archive) with tests
 - [ ] 4. Build card-flip UI with 3D animations and dark mode toggle
 - [ ] 5. Add difficulty levels and move counter/timer with tests
 - [ ] 6. Add decision-replay round flow: show past decision, let player choose what to keep, score the recall
