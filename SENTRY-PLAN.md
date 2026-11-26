@@ -31,7 +31,7 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 - [x] 2. Write engine module: round generation, decision model, scoring (recall accuracy, streaks), and unit tests
 - [x] 3. Implement localStorage persistence layer (history, best scores, archive) with tests
 - [x] 4. Build card-flip UI with 3D animations and dark mode toggle
-- [ ] 5. Add difficulty levels and move counter/timer with tests
+- [x] 5. Add difficulty levels and move counter/timer with tests
 - [ ] 6. Add decision-replay round flow: show past decision, let player choose what to keep, score the recall
 - [ ] 7. Add scoreboard, streaks, and per-round replay log view
 - [ ] 8. Add JSON export/import of the decision archive
