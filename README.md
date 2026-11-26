@@ -1,8 +1,37 @@
 # EchoCards
 
-Local-first memory game: each round replays a past decision as a card scene and you choose what to keep. Recall — not trivia — is the mechanic.
+A local-first memory game where each round replays a past decision as a card scene — and you choose what to keep. Recall is the mechanic, not trivia.
 
-## Run locally
+![EchoCards desktop](docs/screenshots/desktop.png)
+
+![EchoCards mobile](docs/screenshots/mobile.png)
+
+## Why it's better than the alternatives
+
+Generic matching-card memory games (e.g. hemtri1984/MatchingCardMemoryGame, thisiskonrad/react-memory-game, Shukan-4978/memory_matching_game_, stato10/memoryGame) test whether you can find pairs of identical cards. EchoCards makes **memory of a past decision** the core mechanic:
+
+| | Generic matching games | EchoCards |
+|---|---|---|
+| What you remember | Card positions/pairs | A past decision and what to keep |
+| Scoring | Matches / moves | Recall accuracy + time-to-recall + streaks |
+| Content | Fixed card decks | Pluggable, data-driven decision round-packs |
+| Persistence | Usually none | Local-first history, best scores, JSON archive export/import |
+| Extensibility | Fork the UI | Framework-free engine + plugin manifest (hooks) |
+
+## Features
+
+- Decision-replay rounds: each round shows a past choice (e.g. "keep the job offer") and you pick what to retain
+- Memory-first scoring: recall accuracy and time-to-recall, not trivia correctness
+- Easy / medium / hard difficulty with configurable option counts (3 / 4 / 5)
+- Animated 3D card flips, glassmorphism dark UI, dark-mode toggle
+- Local-first persistence: round history, best scores (keyed by pack + difficulty), saved decisions in `localStorage`
+- Score tracking: streaks, move counter, timer, per-decision replay log
+- JSON export/import of your decision archive
+- Pluggable round-pack system: new decision themes as pure data
+- Framework-free engine (`src/engine/`) with a plugin manifest (`onRoundStart`, `onDecision`, `onRoundEnd`)
+- Keyboard-accessible UI with ARIA labels
+
+## Install and run
 
 Requires Node.js 20+.
 
@@ -22,9 +51,17 @@ npm run lint    # oxlint
 npm run preview # serve the production build locally
 ```
 
+## Tests
+
+```sh
+npm test
+```
+
+Vitest covers the engine (round generation, scoring, streaks), persistence (history, best scores, archive import/export), pack validation, and the plugin runner.
+
 ## How it works
 
-- **Round generation** (`src/engine/round.ts`): picks a decision from the active pack, always includes the correct option, fills remaining slots based on difficulty (easy 3 / medium 4 / hard 5 options).
+- **Round generation** (`src/engine/round.ts`): picks a decision from the active pack, always includes the correct option, fills remaining slots based on difficulty.
 - **Scoring** (`src/engine/scoring.ts`): recall accuracy, time-to-recall, streaks, per-round score.
 - **Persistence** (`src/engine/persistence.ts`): round history, best scores and the decision archive live in `localStorage` (`echocards.state.v1`). Export/import as JSON via the Archive panel.
 - **UI** (`src/`): React + Vite, glassmorphism dark UI, 3D card flips, keyboard-accessible.
@@ -63,7 +100,7 @@ export const MY_PACK: RoundPack = {
 
 Rules enforced by validation: unique pack id, at least one decision, each decision has ≥2 options, unique option ids, `correctOptionId` exists and its option has `keep: true`.
 
-## Wrapping the engine as a plugin
+## Becoming a plugin
 
 The engine in `src/engine/` is framework-free (no React imports) and exposes a plugin manifest:
 
