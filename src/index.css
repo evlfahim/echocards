@@ -189,3 +189,24 @@ body {
 .round-result.is-wrong { background: rgba(231, 76, 60, 0.12); }
 .round-result-headline { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 700; }
 .round-result-detail { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+
+.scoreboard { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.scoreboard-title { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
+.scoreboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.75rem; }
+.scoreboard-grid .stat { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.75rem; border-radius: 12px; background: var(--surface-strong); border: 1px solid var(--border); }
+.scoreboard-grid .stat strong { font-size: 1.15rem; }
+.scoreboard-grid .stat small { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.best-scores-title, .replay-log-title { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.best-scores-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.best-scores-list li { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-strong); font-size: 0.85rem; }
+.replay-log-empty { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.replay-log-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; max-height: 16rem; overflow-y: auto; }
+.replay-log-entry { display: flex; gap: 0.6rem; align-items: center; padding: 0.45rem 0.6rem; border-radius: 10px; background: var(--surface-strong); border: 1px solid var(--border); border-left: 4px solid var(--muted); }
+.replay-log-entry.is-correct { border-left-color: #2fbf71; }
+.replay-log-entry.is-wrong { border-left-color: #ff5f6d; }
+.replay-log-mark { font-weight: 700; }
+.replay-log-entry.is-correct .replay-log-mark { color: #2fbf71; }
+.replay-log-entry.is-wrong .replay-log-mark { color: #ff5f6d; }
+.replay-log-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.replay-log-decision { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.replay-log-meta { color: var(--muted); font-size: 0.75rem; }

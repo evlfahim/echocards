@@ -33,7 +33,7 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 - [x] 4. Build card-flip UI with 3D animations and dark mode toggle
 - [x] 5. Add difficulty levels and move counter/timer with tests
 - [x] 6. Add decision-replay round flow: show past decision, let player choose what to keep, score the recall
-- [ ] 7. Add scoreboard, streaks, and per-round replay log view
+- [x] 7. Add scoreboard, streaks, and per-round replay log view
 - [ ] 8. Add JSON export/import of the decision archive
 - [ ] 9. Add pluggable round-pack system (data-driven themes) with a sample pack
 - [ ] 10. Polish UI: glassmorphism, responsive layout, accessibility (keyboard flip, aria labels)

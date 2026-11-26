@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { useElapsedTimer } from './hooks/useElapsedTimer'
 import RoundFlow from './components/RoundFlow'
+import Scoreboard from './components/Scoreboard'
 import { SAMPLE_PACK } from './data/samplePack'
 import { DIFFICULTIES, formatElapsed, isDifficulty, type Difficulty, type RoundResult } from './engine'
 
@@ -67,6 +68,7 @@ export default function App() {
       </section>
 
       <RoundFlow key={`${difficulty}-${SAMPLE_PACK.id}`} pack={SAMPLE_PACK} difficulty={difficulty} storage={storage} onResult={handleResult} />
+      <Scoreboard storage={storage} pack={SAMPLE_PACK} refreshKey={moves} />
     </main>
   )
 }
