@@ -42,4 +42,4 @@ Keep the engine (round generation, scoring, persistence) in a standalone TypeScr
 - [x] 13. Wire the 3D flip Card component into RoundFlow (or remove it) so the advertised card-flip UI is actually rendered
 - [x] 14. Connect createPluginRunner/hooks into the app's round flow so plugins fire onRoundStart/onDecision/onRoundEnd
 - [x] 15. Key best scores by packId:difficulty and resolve replay-log titles against all packs, not just the active one
-- [ ] 16. Use result.timeToRecallMs for the displayed elapsed time and add the favicon link to index.html
+- [x] 16. Use result.timeToRecallMs for the displayed elapsed time and add the favicon link to index.html

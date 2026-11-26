@@ -24,7 +24,8 @@ interface RoundFlowProps {
 export default function RoundFlow({ pack, difficulty, storage, onResult }: RoundFlowProps) {
   const [round, setRound] = useState<Round>(() => generateRound(pack, { difficulty, packId: pack.id }))
   const [result, setResult] = useState<RoundResult | null>(null)
-  const elapsed = useElapsedTimer(round.startedAt, !result)
+  const liveElapsed = useElapsedTimer(round.startedAt, !result)
+  const elapsed = result ? result.timeToRecallMs : liveElapsed
 
   useEffect(() => {
     pluginRunner.onRoundStart(round)
