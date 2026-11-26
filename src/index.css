@@ -1,3 +1,160 @@
-:root { color-scheme: light dark; }
-body { margin: 0; font-family: system-ui, sans-serif; }
-main { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; }
+:root {
+  color-scheme: light;
+  --bg: #f4f1fa;
+  --surface: rgba(255, 255, 255, 0.65);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --text: #241f35;
+  --muted: #5d5678;
+  --accent: #6d4aff;
+  --accent-2: #ff5fa2;
+  --border: rgba(109, 74, 255, 0.18);
+  --shadow: 0 12px 40px rgba(80, 60, 160, 0.18);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0d1a;
+  --surface: rgba(30, 26, 48, 0.6);
+  --surface-strong: rgba(38, 33, 60, 0.85);
+  --text: #ece8f7;
+  --muted: #a79fc4;
+  --accent: #9d86ff;
+  --accent-2: #ff7fb8;
+  --border: rgba(157, 134, 255, 0.25);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(109, 74, 255, 0.25), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(255, 95, 162, 0.2), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.app {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.app-title {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.app-subtitle {
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* 3D card */
+.card3d {
+  perspective: 1200px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  border-radius: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.card3d:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.card3d:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.card3d-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.card3d.is-flipped .card3d-inner { transform: rotateY(180deg); }
+
+.card3d-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.card3d-front {
+  background: linear-gradient(160deg, var(--surface-strong), var(--surface));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.card3d-back {
+  background: linear-gradient(160deg, var(--accent), var(--accent-2));
+  color: #fff;
+  transform: rotateY(180deg);
+}
+
+.card3d-emoji { font-size: 2.5rem; line-height: 1; }
+.card3d-label { font-weight: 600; font-size: 0.95rem; }
+.card3d-hint { font-size: 0.75rem; color: var(--muted); }
+.card3d-back .card3d-hint { color: rgba(255, 255, 255, 0.85); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card3d-inner { transition: none; }
+}
