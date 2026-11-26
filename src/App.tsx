@@ -1,14 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { useElapsedTimer } from './hooks/useElapsedTimer'
-import Card from './components/Card'
-import { DIFFICULTIES, formatElapsed, isDifficulty, type Difficulty } from './engine'
-
-const DEMO_CARDS = [
-  { id: 'keep', emoji: '✦', label: 'Keep', hint: 'Retain this memory', back: 'Keep — this is what you hold onto' },
-  { id: 'letgo', emoji: '✧', label: 'Let go', hint: 'Release this memory', back: 'Let go — this fades away' },
-  { id: 'revisit', emoji: '↺', label: 'Revisit', hint: 'Replay it later', back: 'Revisit — replay this decision later' },
-]
+import RoundFlow from './components/RoundFlow'
+import { SAMPLE_PACK } from './data/samplePack'
+import { DIFFICULTIES, formatElapsed, isDifficulty, type Difficulty, type RoundResult } from './engine'
 
 export default function App() {
   const [theme, toggleTheme] = useTheme()
@@ -16,6 +11,7 @@ export default function App() {
   const [sessionStart, setSessionStart] = useState<number>(() => Date.now())
   const [moves, setMoves] = useState(0)
   const elapsed = useElapsedTimer(sessionStart, true)
+  const storage = useMemo(() => window.localStorage, [])
 
   const difficultyLabel = useMemo(() => difficulty, [difficulty])
 
@@ -23,6 +19,8 @@ export default function App() {
     setSessionStart(Date.now())
     setMoves(0)
   }
+
+  const handleResult = (_r: RoundResult) => setMoves((m) => m + 1)
 
   return (
     <main className="app">
@@ -68,34 +66,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="glass" style={{ padding: '1.5rem' }}>
-        <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Card flip demo</h2>
-        <p style={{ color: 'var(--muted)', marginTop: 0 }}>
-          Click or press Enter on a card to flip it. Each flip counts as a move.
-        </p>
-        <div className="demo-grid">
-          {DEMO_CARDS.map((c) => (
-            <Card
-              key={c.id}
-              label={`${c.label} card`}
-              onFlip={() => setMoves((m) => m + 1)}
-              front={
-                <>
-                  <span className="card3d-emoji" aria-hidden="true">{c.emoji}</span>
-                  <span className="card3d-label">{c.label}</span>
-                  <span className="card3d-hint">{c.hint}</span>
-                </>
-              }
-              back={
-                <>
-                  <span className="card3d-emoji" aria-hidden="true">{c.emoji}</span>
-                  <span className="card3d-label">{c.back}</span>
-                </>
-              }
-            />
-          ))}
-        </div>
-      </section>
+      <RoundFlow key={`${difficulty}-${SAMPLE_PACK.id}`} pack={SAMPLE_PACK} difficulty={difficulty} storage={storage} onResult={handleResult} />
     </main>
   )
 }

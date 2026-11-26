@@ -169,3 +169,23 @@ body {
 .stat small { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .new-session { padding: 0.45rem 0.9rem; border-radius: 0.6rem; border: 1px solid var(--border, rgba(255,255,255,0.15)); background: transparent; color: inherit; cursor: pointer; font: inherit; }
 .new-session:hover { background: rgba(255,255,255,0.08); }
+
+.round-flow { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.round-header { display: flex; justify-content: space-between; align-items: center; }
+.round-tag { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--border, rgba(255,255,255,0.15)); padding: 0.2rem 0.6rem; border-radius: 999px; }
+.round-timer { font-variant-numeric: tabular-nums; color: var(--muted); }
+.round-title { margin: 0; font-size: 1.5rem; }
+.round-context { margin: 0; color: var(--muted); }
+.round-prompt { margin: 0.25rem 0 0; font-weight: 600; }
+.round-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; }
+.round-option { padding: 0.9rem 0.75rem; border-radius: 12px; border: 1px solid var(--border, rgba(255,255,255,0.15)); background: rgba(255,255,255,0.04); color: inherit; font: inherit; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; }
+.round-option:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255,255,255,0.09); }
+.round-option:disabled { cursor: default; }
+.round-option.is-correct { background: rgba(46, 204, 113, 0.22); border-color: rgba(46, 204, 113, 0.6); }
+.round-option.is-wrong { background: rgba(231, 76, 60, 0.22); border-color: rgba(231, 76, 60, 0.6); }
+.round-option.is-dim { opacity: 0.45; }
+.round-result { margin-top: 0.5rem; padding: 1rem; border-radius: 12px; text-align: center; }
+.round-result.is-correct { background: rgba(46, 204, 113, 0.12); }
+.round-result.is-wrong { background: rgba(231, 76, 60, 0.12); }
+.round-result-headline { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 700; }
+.round-result-detail { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
