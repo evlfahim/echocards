@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   generateRound,
   scoreRound,
@@ -11,6 +11,7 @@ import {
   type StorageLike,
 } from '../engine'
 import { useElapsedTimer } from '../hooks/useElapsedTimer'
+import { pluginRunner } from '../plugins'
 import Card from './Card'
 
 interface RoundFlowProps {
@@ -25,6 +26,10 @@ export default function RoundFlow({ pack, difficulty, storage, onResult }: Round
   const [result, setResult] = useState<RoundResult | null>(null)
   const elapsed = useElapsedTimer(round.startedAt, !result)
 
+  useEffect(() => {
+    pluginRunner.onRoundStart(round)
+  }, [round])
+
   const startNewRound = useCallback(() => {
     setResult(null)
     setRound(generateRound(pack, { difficulty, packId: pack.id }))
@@ -38,8 +43,10 @@ export default function RoundFlow({ pack, difficulty, storage, onResult }: Round
   const choose = (optionId: string) => {
     if (result) return
     const r = scoreRound(round, optionId)
+    pluginRunner.onDecision(round, optionId)
     addResult(storage, r)
     setResult(r)
+    pluginRunner.onRoundEnd(r)
     onResult?.(r)
   }
 
